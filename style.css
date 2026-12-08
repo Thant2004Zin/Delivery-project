@@ -17,9 +17,6 @@
 .Card-rounded{
     border-radius: 30px;
 }
-.active-link{
-
-}
 .active-link {
     display: inline-block;
     /*   border-radius: 5px; */
@@ -54,3 +51,7 @@
 /*    background-position: center bottom;*/
 /*    transition: all .2s ease-out;*/
 /*}*/
+/* Prevent slide-in animations from causing horizontal scrolling */
+html, body {
+    overflow-x: hidden;
+}

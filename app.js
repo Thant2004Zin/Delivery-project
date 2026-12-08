@@ -1,48 +1,47 @@
-const myAtropos = Atropos({
-    el: '.my-atropos',
-    // rest of parameters
+// Initialise the 3D parallax effect on every Atropos card on the page.
+document.querySelectorAll('.atropos').forEach((el) => {
+    Atropos({ el });
 });
-const myAtropos2 = Atropos({
-    el: '.my-atropos2',
-    // rest of parameters
+
+// Scroll-triggered animations
+new WOW({
+    boxClass: 'wow',
+    animateClass: 'animate__animated',
+    offset: 0,
+    mobile: true,
+    live: true,
+}).init();
+
+// Custom cursor (only on devices with a real mouse)
+const cursor = document.querySelector('.cursor');
+const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+if (cursor && hasMouse) {
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.top = (e.pageY - 10) + 'px';
+        cursor.style.left = (e.pageX - 10) + 'px';
+    });
+
+    document.addEventListener('click', () => {
+        cursor.classList.add('expand');
+        setTimeout(() => cursor.classList.remove('expand'), 500);
+    });
+} else if (cursor) {
+    cursor.remove();
+}
+
+// Close the mobile menu after choosing a link
+const navCollapse = document.getElementById('navbarSupportedContent');
+document.querySelectorAll('#navbarSupportedContent .nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+        if (navCollapse.classList.contains('show')) {
+            bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+        }
+    });
 });
-const myAtropos3 = Atropos({
-    el: '.my-atropos3',
-    // rest of parameters
-});
-const myAtropos4 = Atropos({
-    el: '.my-atropos4',
-    // rest of parameters
-});
-const myAtropos5 = Atropos({
-    el: '.my-atropos5',
-    // rest of parameters
-});
-const myAtropos6 = Atropos({
-    el: '.my-atropos6',
-    // rest of parameters
-});
-const myAtropos7= Atropos({
-    el: '.my-atropos7',
-    // rest of parameters
-});
-const myAtropos8 = Atropos({
-    el: '.my-atropos8',
-    // rest of parameters
-});
-const myAtropos9 = Atropos({
-    el: '.my-atropos9',
-    // rest of parameters
-});
-const myAtropos10 = Atropos({
-    el: '.my-atropos10',
-    // rest of parameters
-});
-const myAtropos11 = Atropos({
-    el: '.my-atropos11',
-    // rest of parameters
-});
-const myAtropos12 = Atropos({
-    el: '.my-atropos12',
-    // rest of parameters
-});
+
+// Keep the "Search" button from reloading the page
+const searchForm = document.querySelector('#Nav form');
+if (searchForm) {
+    searchForm.addEventListener('submit', (e) => e.preventDefault());
+}
